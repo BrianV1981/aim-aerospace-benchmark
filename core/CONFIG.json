@@ -1,15 +1,13 @@
 {
   "paths": {
-    "aim_root": "/home/kingb/aim/workspace/issue-316",
-    "core_dir": "/home/kingb/aim/workspace/issue-316/core",
-    "docs_dir": "/home/kingb/aim/workspace/issue-316/docs",
-    "hooks_dir": "/home/kingb/aim/workspace/issue-316/hooks",
-    "memory_dir": "/home/kingb/aim/workspace/issue-316/memory",
-    "archive_raw_dir": "/home/kingb/aim/workspace/issue-316/archive_raw",
-    "archive_index_dir": "/home/kingb/aim/workspace/issue-316/archive_index",
-    "continuity_dir": "/home/kingb/aim/workspace/issue-316/continuity",
-    "src_dir": "/home/kingb/aim/workspace/issue-316/src",
-    "tmp_chats_dir": "/home/kingb/.gemini/tmp/issue-316/chats"
+    "aim_root": "/home/kingb/aim_benchmarks/aerospace/aim-gemini-3.1-pro-preview",
+    "core_dir": "/home/kingb/aim_benchmarks/aerospace/aim-gemini-3.1-pro-preview/core",
+    "docs_dir": "/home/kingb/aim_benchmarks/aerospace/aim-gemini-3.1-pro-preview/docs",
+    "hooks_dir": "/home/kingb/aim_benchmarks/aerospace/aim-gemini-3.1-pro-preview/hooks",
+    "archive_raw_dir": "/home/kingb/aim_benchmarks/aerospace/aim-gemini-3.1-pro-preview/archive/raw",
+    "continuity_dir": "/home/kingb/aim_benchmarks/aerospace/aim-gemini-3.1-pro-preview/continuity",
+    "src_dir": "/home/kingb/aim_benchmarks/aerospace/aim-gemini-3.1-pro-preview/src",
+    "tmp_chats_dir": "/home/kingb/.gemini/tmp/aim-gemini-3.1-pro-preview/chats"
   },
   "models": {
     "embedding_provider": "local",
@@ -17,40 +15,40 @@
     "embedding_endpoint": "http://localhost:11434/api/embeddings",
     "tiers": {
       "default_reasoning": {
-        "provider": "local",
-        "model": "gemma4:e4b",
-        "endpoint": "http://localhost:11434/api/generate",
-        "auth_type": "api_key"
+        "provider": "google",
+        "model": "gemini-3.1-pro-preview",
+        "endpoint": "https://generativelanguage.googleapis.com",
+        "auth_type": "OAuth"
       },
       "tier1": {
-        "provider": "local",
-        "model": "gemma4:e4b",
-        "endpoint": "http://localhost:11434/api/generate",
-        "auth_type": "api_key"
+        "provider": "google",
+        "model": "gemini-2.5-flash",
+        "endpoint": "https://generativelanguage.googleapis.com",
+        "auth_type": "OAuth"
       },
       "tier2": {
         "provider": "google",
-        "model": "gemini-3-flash-preview",
+        "model": "gemini-2.5-pro",
         "endpoint": "https://generativelanguage.googleapis.com",
-        "auth_type": "OAuth (System Default / CLI)"
+        "auth_type": "OAuth"
       },
       "tier3": {
         "provider": "google",
-        "model": "gemini-3.1-pro-preview",
+        "model": "gemini-3-flash-preview",
         "endpoint": "https://generativelanguage.googleapis.com",
-        "auth_type": "OAuth (System Default / CLI)"
+        "auth_type": "OAuth"
       },
       "tier4": {
         "provider": "google",
-        "model": "gemini-3.1-pro-preview",
+        "model": "gemini-2.5-flash-lite",
         "endpoint": "https://generativelanguage.googleapis.com",
-        "auth_type": "OAuth (System Default / CLI)"
+        "auth_type": "OAuth"
       },
       "tier5": {
         "provider": "google",
-        "model": "gemini-3.1-pro-preview",
+        "model": "gemini-2.5-flash-lite",
         "endpoint": "https://generativelanguage.googleapis.com",
-        "auth_type": "OAuth (System Default / CLI)"
+        "auth_type": "OAuth"
       },
       "librarian": {
         "provider": "google",
@@ -73,35 +71,13 @@
     }
   },
   "settings": {
-    "allowed_root": "/home/kingb/aim",
-    "swarm_enabled": false,
+    "allowed_root": "/home/kingb/aim_benchmarks/aerospace/aim-gemini-3.1-pro-preview",
     "semantic_pruning_threshold": 0.85,
     "scrivener_interval_minutes": 60,
     "archive_retention_days": 0,
     "sentinel_mode": "full",
     "obsidian_vault_path": "",
-    "auto_distill_tier": "T3",
-    "handoff_context_tail": 30,
-    "auto_rebirth": false,
-    "handoff_context_lines": 0,
-    "max_download_speed": "0",
-    "seeding_ratio": 1.0,
-    "rpc_port": 6800,
-    "cognitive_mantra": {
-      "enabled": true,
-      "whisper_interval": 10,
-      "mantra_interval": 25
-    },
-    "cognitive_mode": "monolithic"
-  },
-  "memory_pipeline": {
-    "intervals": {
-      "tier1": 1,
-      "tier2": 12,
-      "tier3": 24,
-      "tier4": 72,
-      "tier5": 144
-    },
-    "cleanup_mode": "archive"
+    "auto_distill_tier": "T5",
+    "auto_rebirth": false
   }
 }
